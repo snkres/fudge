@@ -1,0 +1,32 @@
+---
+title: "Troubleshooting"
+description: "Common MVP setup issues and how to fix them."
+---
+
+# Troubleshooting
+
+## Missing config fields
+
+`fudge.config.*` must include at least:
+
+- `plugins`
+- `templates`
+- `queue.redisUrl`
+- `drizzle.postgresUrl`
+- `resend.apiKey` and `resend.from`
+
+## Unknown template id
+
+Ensure the `template.id` you pass into `notify()` exists in `fudge.config.templates`.
+
+## No provider for default channel
+
+`fudge-cli validate` will fail if your `defaults.providers` doesn't map a configured default channel to an installed provider.
+
+## Redis / Postgres connectivity
+
+If the worker fails, check:
+
+- Redis URL in `FUDGE_REDIS_URL` or `fudge.config.queue.redisUrl`
+- Postgres URL in `DATABASE_URL` or `fudge.config.drizzle.postgresUrl`
+

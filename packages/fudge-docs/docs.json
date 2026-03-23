@@ -1,0 +1,49 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Fudge",
+  "theme": "mint",
+  "colors": {
+    "primary": "#7c3aed"
+  },
+  "navigation": [
+    {
+      "group": "Home",
+      "pages": ["index", "getting-started"]
+    },
+    {
+      "group": "Core Concepts",
+      "pages": [
+        "config-reference",
+        "templates",
+        "providers-and-channels",
+        "api-notify",
+        "storage-and-adapters",
+        "queue-and-worker",
+        "preferences",
+        "cli",
+        "troubleshooting"
+      ]
+    },
+    {
+      "group": "Roadmap",
+      "pages": [
+        "phase-0-monorepo",
+        "phase-1-plugins-and-hooks",
+        "phase-2-providers",
+        "phase-3-storage-and-querying",
+        "phase-4-template-engine-and-ai",
+        "phase-5-queue-and-jobs",
+        "phase-6-cli-and-generators",
+        "phase-7-sockets",
+        "phase-8-preferences-api",
+        "phase-9-public-notification-api",
+        "phase-10-devtools-and-docs"
+      ]
+    },
+    {
+      "group": "Community",
+      "pages": ["contributing", "license"]
+    }
+  ]
+}
+

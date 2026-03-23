@@ -1,0 +1,39 @@
+---
+title: "API: `fudge.notify()`"
+description: "The public entry point that routes, applies preferences, and enqueues delivery."
+---
+
+# `fudge.notify()` (MVP)
+
+`fudge.notify()` is the public entry point. In the MVP it:
+
+1. Loads resolved config + plugins
+2. Applies preference suppression (v1)
+3. Persists a notification record
+4. Enqueues a BullMQ `send` job (unless suppressed)
+
+## Payload shape
+
+```ts
+await notify({
+  to: "you@example.com",
+  template: {
+    id: "welcome",
+    variables: { name: "Mahmoud" },
+  },
+  channels: ["email"], // optional override
+  providers: { email: "resend" }, // optional override
+  options: { priority: 1, scheduleAt: Date.now() + 60_000 }, // optional
+});
+```
+
+## Result shape
+
+`fudge.notify()` returns a `FudgeResult` that includes:
+
+- `notificationId` (first created notification id in the MVP)
+- `status`: `queued` or `suppressed`
+- `channels`: per-channel statuses
+- `queuedJobIds` (present when queued)
+- `suppressedChannels` (present when suppressed)
+

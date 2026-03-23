@@ -1,0 +1,32 @@
+---
+title: "Queue and Worker"
+description: "BullMQ job model and Node-only worker note."
+---
+
+# Queue and Worker
+
+Fudge uses BullMQ to queue delivery jobs.
+
+## Job types (MVP)
+
+- `send`: processes one notification delivery attempt
+
+## Worker runtime (Node-only)
+
+BullMQ + Redis are Node.js-only capabilities.
+This repo’s MVP worker is exported via:
+
+- `startMvpWorker()` in the `fudge` core package
+
+## Retries and failures (MVP)
+
+Jobs are configured with:
+
+- exponential backoff
+- a fixed number of attempts
+
+On failure, the worker:
+
+- runs `onFailure` hooks
+- records a `failed` notification in storage
+

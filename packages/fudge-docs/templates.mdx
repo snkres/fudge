@@ -1,0 +1,31 @@
+---
+title: "Templates"
+description: "Typed template definitions, variables, and per-channel overrides (MVP interpolation)."
+---
+
+# Templates
+
+Templates are defined in code (not a CMS) under your generated `fudge/templates/` module.
+
+In the MVP, a template has:
+
+- `id`
+- `body` (string)
+- optional `subject` and `shortBody`
+- optional `overrides` per channel
+- optional `variables` shape metadata
+
+## Variable interpolation (MVP)
+
+The MVP renderer supports `{{variableName}}` placeholders.
+
+Example:
+
+```ts
+{
+  id: "welcome",
+  subject: "Welcome, {{name}}",
+  body: "Hello {{name}}, welcome to Fudge."
+}
+```
+

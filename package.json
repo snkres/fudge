@@ -1,0 +1,15 @@
+{
+  "name": "fudge-monorepo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "docs:dev": "pnpm --filter fudge-docs dev",
+    "docs:broken-links": "pnpm --filter fudge-docs broken-links"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  }
+}

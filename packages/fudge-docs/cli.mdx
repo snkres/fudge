@@ -1,0 +1,26 @@
+---
+title: "CLI"
+description: "How to initialize and validate a Fudge project."
+---
+
+# CLI
+
+The CLI is shipped as `fudge-cli` and installed via the `fudge` tooling.
+
+## Commands (MVP)
+
+### `fudge init`
+
+Creates:
+
+- `fudge.config.ts`
+- `fudge/templates/index.ts`
+
+### `fudge validate`
+
+Loads `fudge.config.*` and checks:
+
+- configured plugins load successfully
+- required providers exist for default channels
+- template definitions are sane
+

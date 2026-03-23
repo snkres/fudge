@@ -1,0 +1,21 @@
+---
+title: "Notification Preferences"
+description: "v1 preference suppression model used by the MVP."
+---
+
+# Preferences (MVP / v1)
+
+In the MVP, Fudge supports preference suppression with a simple model:
+
+- `globalOptOut`: user disables all notifications
+- `channelOptOut`: user disables specific channels (ex: `email`)
+- `typeOptOut`: user disables specific notification types
+
+In the current slice, we treat the `template.id` as the notification “type”.
+
+## Enforcement point
+
+Preference checks happen inside `fudge.notify()` before the job is queued.
+
+When suppressed, Fudge records the notification with `status: "suppressed"`.
+

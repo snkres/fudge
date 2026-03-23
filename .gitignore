@@ -1,0 +1,29 @@
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.turbo/
+.next/
+out/
+
+# TypeScript / tooling caches
+.tsbuildinfo
+.eslintcache
+.vite/
+
+# Mintlify
+.mintlify/
+public/
+site/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+

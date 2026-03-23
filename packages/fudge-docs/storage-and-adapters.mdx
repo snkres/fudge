@@ -1,0 +1,24 @@
+---
+title: "Storage Adapters"
+description: "The StorageAdapter contract and how Drizzle/Postgres is used in the MVP."
+---
+
+# Storage Adapters
+
+Fudge uses a `StorageAdapter` interface so the rest of the system never talks directly to a database.
+
+In this vertical slice MVP, the concrete adapter is:
+
+- Drizzle ORM + Postgres
+
+## What gets stored (MVP)
+
+The MVP stores:
+
+- notification records (queued/sent/failed/suppressed)
+- notification preferences per user (global opt-out, channel opt-out, type opt-out)
+
+## Next step
+
+Phase 6 will introduce CLI-generated schemas/migrations for user projects.
+

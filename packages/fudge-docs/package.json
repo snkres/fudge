@@ -1,0 +1,14 @@
+{
+  "name": "fudge-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm exec mint dev",
+    "broken-links": "pnpm exec mint broken-links",
+    "openapi-check": "pnpm exec mint openapi-check || true"
+  },
+  "devDependencies": {
+    "mint": "^4.2.442"
+  }
+}
+

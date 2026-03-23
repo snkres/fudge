@@ -1,0 +1,29 @@
+---
+title: "Introduction"
+description: "Fudge overview and where to start with the current vertical-slice MVP."
+---
+
+# Fudge
+
+Fudge is a typed notification framework designed to be extended via a plugin + hook architecture.
+It separates concerns across:
+
+- config + validation (`fudge.config.*`)
+- plugin registry (hooks/providers/channels)
+- storage adapters
+- delivery channels/providers
+- queued execution via BullMQ (Node-only)
+
+## Current state
+
+This repository includes a working end-to-end vertical slice for **email notifications**:
+
+- `fudge.notify()` routes based on preferences and queues delivery
+- a BullMQ worker processes `send` jobs
+- Postgres persistence is done via a Drizzle-based storage adapter
+- email delivery uses the Resend provider
+
+## Recommended next step
+
+Start here: [`getting-started`](./getting-started).
+

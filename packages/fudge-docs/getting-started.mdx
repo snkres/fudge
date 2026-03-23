@@ -1,0 +1,68 @@
+---
+title: "Getting Started"
+description: "End-to-end MVP flow: init a project, run the worker, and call `fudge.notify()`."
+---
+
+# Getting Started
+
+## 1. Initialize a Fudge project
+
+From the directory where you want `fudge.config.ts` to live:
+
+```sh
+fudge init
+```
+
+This creates:
+
+- `fudge.config.ts`
+- `fudge/templates/index.ts`
+
+## 2. Configure required environment variables
+
+At minimum (MVP):
+
+- `RESEND_API_KEY`
+- `RESEND_FROM`
+- `FUDGE_REDIS_URL` (BullMQ)
+- `DATABASE_URL` (Postgres for Drizzle)
+
+## 3. Start the worker (Node only)
+
+```ts
+// worker.ts
+import { startMvpWorker } from "fudge";
+
+startMvpWorker({ concurrency: 5 }).catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
+```
+
+Run it:
+
+```sh
+node worker.ts
+```
+
+## 4. Call `fudge.notify()`
+
+```ts
+import { notify } from "fudge";
+
+await notify({
+  to: "you@example.com",
+  template: {
+    id: "welcome",
+    variables: { name: "Mahmoud" },
+  },
+});
+```
+
+## MVP limitations
+
+In this vertical slice MVP:
+
+- `to` is currently treated as both the `userId` and the email address for the `email` channel.
+- CLI generates config/templates; DB migrations/generation come in a later phase.
+

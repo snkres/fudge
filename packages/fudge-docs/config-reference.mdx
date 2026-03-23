@@ -1,0 +1,44 @@
+---
+title: "Config Reference"
+description: "What `fudge.config.*` supports in the current MVP."
+---
+
+# Config Reference (MVP)
+
+Fudge loads configuration from the nearest `fudge.config.{ts,mjs,js}` walking up from `cwd`.
+
+At minimum, the MVP expects:
+
+```ts
+export default {
+  plugins: ["resend"],
+  templates: {
+    // template definitions live here
+  },
+  defaults: {
+    channels: ["email"],
+    providers: {
+      email: "resend",
+    },
+  },
+  queue: {
+    redisUrl: "redis://localhost:6379",
+  },
+  drizzle: {
+    postgresUrl: "postgres://...",
+  },
+  resend: {
+    apiKey: "RESEND_API_KEY",
+    from: "RESEND_FROM",
+  },
+};
+```
+
+## Required keys (MVP)
+
+- `plugins`: ordered plugin ids to load (currently `resend`)
+- `templates`: map of template definitions by template id
+- `queue.redisUrl`: BullMQ Redis connection
+- `drizzle.postgresUrl`: Postgres connection for storage
+- `resend.apiKey` + `resend.from`: provider credentials
+

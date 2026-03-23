@@ -1,0 +1,21 @@
+{
+  "name": "fudge-cli",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "fudge": "./dist/index.js"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch"
+  },
+  "dependencies": {
+    "citty": "^0.2.1",
+    "fudge": "workspace:*",
+    "prompts": "^2.4.2"
+  }
+}

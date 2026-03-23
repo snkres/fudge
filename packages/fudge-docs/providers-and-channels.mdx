@@ -1,0 +1,21 @@
+---
+title: "Providers and Channels"
+description: "How Fudge routes to delivery mechanisms. MVP includes email + Resend."
+---
+
+# Providers and Channels
+
+Fudge splits delivery into:
+
+- **Channel**: the delivery mechanism (e.g. `email`)
+- **Provider**: the implementation behind a channel (e.g. `resend`)
+
+In the current MVP:
+
+- Channel: `email`
+- Provider plugin: `resend`
+
+## Email (MVP)
+
+The Resend provider sends the template body as HTML via Resend's email API.
+
